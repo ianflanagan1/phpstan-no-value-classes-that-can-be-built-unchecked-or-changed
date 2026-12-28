@@ -1,0 +1,6 @@
+includes:
+    - ../rules.neon
+
+parameters:
+    noMalformedValueClasses:
+        marker: IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value
