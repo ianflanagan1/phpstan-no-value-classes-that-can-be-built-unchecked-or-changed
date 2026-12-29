@@ -35,7 +35,7 @@ Each class, not an interface or enum, that implements the marker, directly or th
 |---|---|
 | `noMalformedValueClasses.notFinalReadonly` | A class that isn't declared `final readonly`, an abstract or anonymous one among them |
 | `noMalformedValueClasses.constructor` | A class whose constructor isn't private, or that has none |
-| `noMalformedValueClasses.factoryMethod` | A class with no public static method that returns it: alone, in a union, or in a generic class such as `Success<self>` |
+| `noMalformedValueClasses.factoryMethod` | A class with no public static method that returns it: alone, in a union, or in a `Success`, such as `Success<self>`, as [php-facts-method-kinds](https://github.com/ianflanagan1/php-facts-method-kinds) decides |
 
 And, whatever is wrong with the class:
 

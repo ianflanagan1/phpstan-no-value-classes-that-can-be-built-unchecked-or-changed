@@ -169,11 +169,11 @@ final readonly class ReturnsAGenericResult implements Value
     }
 
     /**
-     * @return Success<self>|Failure<QuantityError>
+     * @return \IanFlanagan\PhpResultType\Success<self>|\IanFlanagan\PhpResultType\Failure<QuantityError>
      */
-    public static function parse(int $size): Success|Failure
+    public static function parse(int $size): \IanFlanagan\PhpResultType\Success|\IanFlanagan\PhpResultType\Failure
     {
-        return $size < 0 ? Failure::of(QuantityError::Negative) : Success::of(new self($size));
+        // PHPStan reads the declaration alone
     }
 }
 
@@ -212,4 +212,14 @@ class NotAValue
 #[\Attribute]
 readonly class WithAnAttribute implements Value // reported: final readonly
 {
+}
+
+final readonly class GivesOnlyACollectionOfItself implements Value // reported: factory method
+{
+    private function __construct(public int $size) {}
+
+    /**
+     * @return \IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Items<self>
+     */
+    public static function all(): \IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Items {}
 }

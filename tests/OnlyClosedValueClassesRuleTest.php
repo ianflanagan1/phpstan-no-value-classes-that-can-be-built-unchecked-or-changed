@@ -39,6 +39,7 @@ final class OnlyClosedValueClassesRuleTest extends RuleTestCase
                 'Declare a `final readonly class` with a name, a private constructor and a public static factory method.',
             ],
             self::notFinalReadonly(213, 'WithAnAttribute'),
+            self::factoryMethod(217, 'GivesOnlyACollectionOfItself'),
         ]);
     }
 

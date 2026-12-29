@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses;
 
+use IanFlanagan\PhpFactsMethodKinds\MethodKinds;
 use Override;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
@@ -11,8 +12,6 @@ use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use PHPStan\Type\Type;
-use PHPStan\Type\TypeTraverser;
 
 /**
  * Reports a value class that code can extend or change, or can build without going through a
@@ -116,34 +115,11 @@ final readonly class OnlyClosedValueClassesRule implements Rule
     private static function hasFactoryMethod(ClassReflection $class): bool
     {
         foreach ($class->getNativeReflection()->getMethods() as $method) {
-            if (! $method->isPublic() || ! $method->isStatic()) {
-                continue;
-            }
-
-            foreach ($class->getNativeMethod($method->getName())->getVariants() as $variant) {
-                if (self::gives($class, $variant->getReturnType())) {
-                    return true;
-                }
+            if (MethodKinds::isFactory($class->getNativeMethod($method->getName()))) {
+                return true;
             }
         }
 
         return false;
-    }
-
-    /**
-     * Whether the type is the class, a union with it, or a generic class of it, such as
-     * `Success<self>`. A list of the class, or a function that returns one, isn't one built.
-     */
-    private static function gives(ClassReflection $class, Type $returned): bool
-    {
-        $gives = false;
-
-        TypeTraverser::map($returned, static function (Type $type, callable $traverse) use ($class, &$gives): Type {
-            $gives = $gives || in_array($class->getName(), $type->getObjectClassNames(), strict: true);
-
-            return $type->isArray()->yes() || $type->isString()->yes() || $type->isCallable()->yes() ? $type : $traverse($type);
-        });
-
-        return $gives;
     }
 }
