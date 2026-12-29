@@ -2,5 +2,5 @@ includes:
     - ../rules.neon
 
 parameters:
-    noMalformedValueClasses:
-        marker: IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value
+    noValueClassesThatCanBeBuiltUncheckedOrChanged:
+        marker: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Value

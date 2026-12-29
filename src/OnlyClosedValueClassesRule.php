@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged;
 
 use IanFlanagan\PhpFactsMethodKinds\MethodKinds;
 use Override;
@@ -53,7 +53,7 @@ final readonly class OnlyClosedValueClassesRule implements Rule
 
         return [
             RuleErrorBuilder::message($message)
-                ->identifier('noMalformedValueClasses.' . $identifier)
+                ->identifier('noValueClassesThatCanBeBuiltUncheckedOrChanged.' . $identifier)
                 ->line(($declaration->name ?? $declaration)->getStartLine())
                 ->tip($tip)
                 ->build(),

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Properties;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Properties;
 
 use ArrayObject;
 use Closure;
 use Countable;
 use DateTime;
 use DateTimeImmutable;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Currency;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Failure;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Items;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\QuantityError;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Shape;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Success;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Currency;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Failure;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Items;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\QuantityError;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Shape;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Success;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Value;
 use UnitEnum;
 
 final readonly class Unmarked

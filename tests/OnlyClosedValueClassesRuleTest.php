@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests;
 
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\OnlyClosedValueClassesRule;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\OnlyClosedValueClassesRule;
 use Override;
 use PHPStan\Analyser\Error;
 use PHPStan\Rules\Rule;
@@ -15,7 +15,7 @@ use PHPStan\Testing\RuleTestCase;
  */
 final class OnlyClosedValueClassesRuleTest extends RuleTestCase
 {
-    private const string DATA = 'IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Closed\\';
+    private const string DATA = 'IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Closed\\';
 
     public function test_a_value_class_that_is_open_to_change_or_to_being_built_unchecked_is_reported_once(): void
     {
@@ -51,9 +51,9 @@ final class OnlyClosedValueClassesRuleTest extends RuleTestCase
         );
 
         self::assertSame([
-            'noMalformedValueClasses.notFinalReadonly',
-            'noMalformedValueClasses.constructor',
-            'noMalformedValueClasses.factoryMethod',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.notFinalReadonly',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.constructor',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.factoryMethod',
         ], array_values(array_unique($identifiers)));
     }
 

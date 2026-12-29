@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Closed;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Closed;
 
 use Closure;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\ErrorValue;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Failure;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\QuantityError;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Success;
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\ErrorValue;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Failure;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\QuantityError;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Success;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Value;
 
 readonly class NotFinal implements Value // reported: final readonly
 {
@@ -219,7 +219,7 @@ final readonly class GivesOnlyACollectionOfItself implements Value // reported: 
     private function __construct(public int $size) {}
 
     /**
-     * @return \IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Items<self>
+     * @return \IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Items<self>
      */
-    public static function all(): \IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Items {}
+    public static function all(): \IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Items {}
 }

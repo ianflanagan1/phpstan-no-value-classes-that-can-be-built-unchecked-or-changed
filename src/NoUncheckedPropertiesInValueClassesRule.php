@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged;
 
 use Override;
 use PhpParser\Node;
@@ -83,7 +83,7 @@ final readonly class NoUncheckedPropertiesInValueClassesRule implements Rule
     private static function error(ClassPropertyNode $property, string $identifier, string $message, string $tip): IdentifierRuleError
     {
         return RuleErrorBuilder::message($message)
-            ->identifier('noMalformedValueClasses.' . $identifier)
+            ->identifier('noValueClassesThatCanBeBuiltUncheckedOrChanged.' . $identifier)
             ->line($property->getStartLine())
             ->tip($tip)
             ->build();

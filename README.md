@@ -1,18 +1,18 @@
-# phpstan-no-malformed-value-classes
+# phpstan-no-value-classes-that-can-be-built-unchecked-or-changed
 
 Three PHPStan rules that report a class marked as a value that could be built unchecked, changed once built, or not compared by its properties. A value is a class that implements an interface of your choice, such as `IanFlanagan\PhpResultType\Value`.
 
 ## Installation
 
 ```sh
-composer require --dev ianflanagan1/phpstan-no-malformed-value-classes
+composer require --dev ianflanagan1/phpstan-no-value-classes-that-can-be-built-unchecked-or-changed
 ```
 
 With [phpstan/extension-installer](https://github.com/phpstan/extension-installer) the package is enabled automatically. Otherwise, include it in your `phpstan.neon`:
 
 ```neon
 includes:
-    - vendor/ianflanagan1/phpstan-no-malformed-value-classes/rules.neon
+    - vendor/ianflanagan1/phpstan-no-value-classes-that-can-be-built-unchecked-or-changed/rules.neon
 ```
 
 Requires PHP 8.3+ and PHPStan 2.4+.
@@ -23,7 +23,7 @@ Name the interface that marks a value, in full with no leading backslash. There 
 
 ```neon
 parameters:
-    noMalformedValueClasses:
+    noValueClassesThatCanBeBuiltUncheckedOrChanged:
         marker: IanFlanagan\PhpResultType\Value
 ```
 
@@ -33,18 +33,18 @@ Each class, not an interface or enum, that implements the marker, directly or th
 
 | Identifier | Reports |
 |---|---|
-| `noMalformedValueClasses.notFinalReadonly` | A class that isn't declared `final readonly`, an abstract or anonymous one among them |
-| `noMalformedValueClasses.constructor` | A class whose constructor isn't private, or that has none |
-| `noMalformedValueClasses.factoryMethod` | A class with no public static method that returns it: alone, in a union, or in a `Success`, such as `Success<self>`, as [php-facts-method-kinds](https://github.com/ianflanagan1/php-facts-method-kinds) decides |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.notFinalReadonly` | A class that isn't declared `final readonly`, an abstract or anonymous one among them |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.constructor` | A class whose constructor isn't private, or that has none |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.factoryMethod` | A class with no public static method that returns it: alone, in a union, or in a `Success`, such as `Success<self>`, as [php-facts-method-kinds](https://github.com/ianflanagan1/php-facts-method-kinds) decides |
 
 And, whatever is wrong with the class:
 
 | Identifier | Reports |
 |---|---|
-| `noMalformedValueClasses.constructionSite` | Each `new self`, `new static` or `new` with the class's name after the first in the class |
-| `noMalformedValueClasses.hiddenProperty` | A private or protected property |
-| `noMalformedValueClasses.nullableProperty` | A property whose type is nullable, or is an array or generic class of a nullable type, such as `list<?string>` |
-| `noMalformedValueClasses.heldType` | A property that is, or holds in an array or as a type argument, an object that is neither a value nor an enum: a closure, `DateTimeImmutable` or another class of PHP's or a package's, or a class of the project's with no mark |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.constructionSite` | Each `new self`, `new static` or `new` with the class's name after the first in the class |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.hiddenProperty` | A private or protected property |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.nullableProperty` | A property whose type is nullable, or is an array or generic class of a nullable type, such as `list<?string>` |
+| `noValueClassesThatCanBeBuiltUncheckedOrChanged.heldType` | A property that is, or holds in an array or as a type argument, an object that is neither a value nor an enum: a closure, `DateTimeImmutable` or another class of PHP's or a package's, or a class of the project's with no mark |
 
 ```php
 final readonly class Delivery implements Value

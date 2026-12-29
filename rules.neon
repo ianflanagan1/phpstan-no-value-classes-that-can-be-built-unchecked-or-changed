@@ -1,5 +1,5 @@
 parametersSchema:
-    noMalformedValueClasses: structure([
+    noValueClassesThatCanBeBuiltUncheckedOrChanged: structure([
         # The interface that marks a class as a value, named in full with no leading backslash.
         # It has no default, so PHPStan stops until the project sets it.
         marker: string()
@@ -7,18 +7,18 @@ parametersSchema:
 
 services:
     -
-        class: IanFlanagan\PhpstanRules\NoMalformedValueClasses\ValueMarker
+        class: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\ValueMarker
         arguments:
-            interface: %noMalformedValueClasses.marker%
+            interface: %noValueClassesThatCanBeBuiltUncheckedOrChanged.marker%
     -
-        class: IanFlanagan\PhpstanRules\NoMalformedValueClasses\NoSecondConstructionSiteInValueClassesRule
+        class: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\NoSecondConstructionSiteInValueClassesRule
         tags:
             - phpstan.rules.rule
     -
-        class: IanFlanagan\PhpstanRules\NoMalformedValueClasses\NoUncheckedPropertiesInValueClassesRule
+        class: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\NoUncheckedPropertiesInValueClassesRule
         tags:
             - phpstan.rules.rule
     -
-        class: IanFlanagan\PhpstanRules\NoMalformedValueClasses\OnlyClosedValueClassesRule
+        class: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\OnlyClosedValueClassesRule
         tags:
             - phpstan.rules.rule

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged;
 
 use Override;
 use PhpParser\Node;
@@ -49,7 +49,7 @@ final readonly class NoSecondConstructionSiteInValueClassesRule implements Rule
                 'The value class `%s` calls its constructor in more than one place, so an instance built here can miss a check made where another is built.',
                 $class->getDisplayName(),
             ))
-                ->identifier('noMalformedValueClasses.constructionSite')
+                ->identifier('noValueClassesThatCanBeBuiltUncheckedOrChanged.constructionSite')
                 ->line($construction->getStartLine())
                 ->tip('Call the constructor in one static method, and call that method here.')
                 ->build();

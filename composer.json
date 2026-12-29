@@ -1,5 +1,5 @@
 {
-    "name": "ianflanagan1/phpstan-no-malformed-value-classes",
+    "name": "ianflanagan1/phpstan-no-value-classes-that-can-be-built-unchecked-or-changed",
     "description": "PHPStan rules reporting a class marked as a value that could be built unchecked or changed once built",
     "type": "phpstan-extension",
     "license": "MIT",
@@ -36,12 +36,12 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoMalformedValueClasses\\": "src/"
+            "IanFlanagan\\PhpstanRules\\NoValueClassesThatCanBeBuiltUncheckedOrChanged\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpstanRules\\NoMalformedValueClasses\\Tests\\": "tests/"
+            "IanFlanagan\\PhpstanRules\\NoValueClassesThatCanBeBuiltUncheckedOrChanged\\Tests\\": "tests/"
         },
         "classmap": [
             "tests/data/"

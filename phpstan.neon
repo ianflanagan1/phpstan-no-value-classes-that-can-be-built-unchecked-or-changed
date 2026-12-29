@@ -10,6 +10,6 @@ parameters:
     excludePaths:
         # Fixtures for the rule tests, which break the rules on purpose
         - tests/data
-    noMalformedValueClasses:
+    noValueClassesThatCanBeBuiltUncheckedOrChanged:
         # The fixtures' own marker: this package has no value classes
-        marker: IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value
+        marker: IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Value

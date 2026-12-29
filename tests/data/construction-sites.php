@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\ConstructionSites;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\ConstructionSites;
 
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Value;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Value;
 
 final readonly class Money implements Value
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests;
 
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\NoSecondConstructionSiteInValueClassesRule;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\NoSecondConstructionSiteInValueClassesRule;
 use Override;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
@@ -42,7 +42,7 @@ final class NoSecondConstructionSiteInValueClassesRuleTest extends RuleTestCase
     private static function secondSite(int $line, string $class): array
     {
         return [
-            "The value class `IanFlanagan\\PhpstanRules\\NoMalformedValueClasses\\Tests\\data\\ConstructionSites\\{$class}` calls its constructor in more than one place, so an instance built here can miss a check made where another is built.",
+            "The value class `IanFlanagan\\PhpstanRules\\NoValueClassesThatCanBeBuiltUncheckedOrChanged\\Tests\\data\\ConstructionSites\\{$class}` calls its constructor in more than one place, so an instance built here can miss a check made where another is built.",
             $line,
             'Call the constructor in one static method, and call that method here.',
         ];

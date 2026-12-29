@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests;
+namespace IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests;
 
-use IanFlanagan\PhpstanRules\NoMalformedValueClasses\NoUncheckedPropertiesInValueClassesRule;
+use IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\NoUncheckedPropertiesInValueClassesRule;
 use Override;
 use PHPStan\Analyser\Error;
 use PHPStan\Rules\Rule;
@@ -15,7 +15,7 @@ use PHPStan\Testing\RuleTestCase;
  */
 final class NoUncheckedPropertiesInValueClassesRuleTest extends RuleTestCase
 {
-    private const string DATA = 'IanFlanagan\PhpstanRules\NoMalformedValueClasses\Tests\data\Properties\\';
+    private const string DATA = 'IanFlanagan\PhpstanRules\NoValueClassesThatCanBeBuiltUncheckedOrChanged\Tests\data\Properties\\';
 
     public function test_a_property_that_is_hidden_can_be_null_or_holds_an_object_that_is_no_value_is_reported(): void
     {
@@ -60,9 +60,9 @@ final class NoUncheckedPropertiesInValueClassesRuleTest extends RuleTestCase
         );
 
         self::assertSame([
-            'noMalformedValueClasses.hiddenProperty',
-            'noMalformedValueClasses.nullableProperty',
-            'noMalformedValueClasses.heldType',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.hiddenProperty',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.nullableProperty',
+            'noValueClassesThatCanBeBuiltUncheckedOrChanged.heldType',
         ], array_values(array_unique($identifiers)));
     }
 
